@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>태그 기반 할 일 관리 위젯</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="todo-widget" aria-labelledby="widget-title">
+      <header class="widget-header">
+        <div class="header-top">
+          <div>
+            <p class="widget-eyebrow">TAG-BASED TASK WIDGET</p>
+            <h1 id="widget-title" class="widget-title">할 일 관리</h1>
+          </div>
+          <div class="task-summary" id="task-summary" aria-live="polite">
+            <span class="summary-pill">전체 0</span>
+            <span class="summary-pill summary-pill--done">완료 0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 할 일 & 태그 입력 폼 -->
+      <form id="todo-form" class="todo-form" novalidate>
+        <div class="input-group">
+          <label class="sr-only" for="todo-input">할 일 내용</label>
+          <input
+            type="text"
+            id="todo-input"
+            class="text-input"
+            placeholder="할 일 내용을 입력하세요 (예: 안티그래비티 과제 제출)"
+            autocomplete="off"
+            maxlength="120"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="input-group input-group--tag">
+            <label class="sr-only" for="tag-input">태그 입력</label>
+            <span class="input-prefix" aria-hidden="true">#</span>
+            <input
+              type="text"
+              id="tag-input"
+              class="text-input text-input--with-prefix"
+              placeholder="태그 (쉼표로 구분, 예: 학교, 개인)"
+              autocomplete="off"
+              maxlength="80"
+            />
+          </div>
+          <div class="input-group input-group--date">
+            <label class="date-label" for="due-date-input">마감일</label>
+            <input
+              type="date"
+              id="due-date-input"
+              class="date-input"
+              aria-label="마감 날짜"
+            />
+          </div>
+          <button type="submit" class="btn-add" id="add-btn">추가</button>
+        </div>
+
+        <p id="due-preview" class="due-preview" aria-live="polite" hidden></p>
+        <p id="form-feedback" class="form-feedback" role="alert" aria-live="assertive"></p>
+      </form>
+
+      <!-- 동적 태그 필터 영역 -->
+      <section class="filter-section" aria-label="태그 필터">
+        <div class="filter-header">
+          <span class="filter-label">태그 필터</span>
+          <span class="filter-hint" id="filter-status">전체 보기</span>
+        </div>
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="태그별 할 일 필터">
+          <!-- app.js에서 '전체(All)' 및 중복 없는 태그 버튼 렌더링 -->
+        </div>
+      </section>
+
+      <!-- 할 일 목록 영역 -->
+      <section class="list-section" aria-label="할 일 목록">
+        <ul id="todo-list" class="todo-list"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title" id="empty-title">등록된 할 일이 없습니다.</p>
+          <p class="empty-desc" id="empty-desc">위 입력창에 할 일과 태그를 추가해 보세요.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
